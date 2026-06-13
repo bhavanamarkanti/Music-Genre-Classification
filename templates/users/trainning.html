@@ -1,0 +1,33 @@
+{% extends 'users/userbase.html'%}
+{%load static%}
+{%block contents%}
+<style>
+    table{
+        margin-top: 30%;
+    }
+
+    table tr td{
+        color: blueviolet;
+        font-size: xx-large;
+    }
+</style>
+<center>
+
+<body>
+    <table>
+        <tr>
+            <td>Accuracy:</td>
+            <td>{{acc}}</td>
+        </tr>
+        <tr>
+            <td>Loss:</td>
+            <td>{{loss}}</td>
+        </tr>
+    </table>
+
+    <img src="{% static 'img\accuracy_and_loss_vgg16.png' %}">
+</body>
+
+
+ </center>
+{% endblock %}

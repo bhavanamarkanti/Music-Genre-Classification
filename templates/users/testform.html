@@ -1,0 +1,52 @@
+{% extends 'users/userbase.html'%}
+{%load static%}
+{%block contents%}
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      text-align: center;
+    }
+    .container {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 50px auto;
+      max-width: 400px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .upload-form {
+      text-align: left;
+    }
+    .upload-button {
+      margin-top: 10px;
+    }
+  </style>
+
+ <section class="we-do">
+    <div class="container">
+        <div class="we-do-details">
+            <div class="section-header text-center">
+                <h2>Test User Input</h2>
+                <p>
+                    <center>
+                <form  action="{%url 'predict'%}" enctype="multipart/form-data" method="POST" align="center">
+{%csrf_token%}
+<body>
+    <div class="container">
+        <h1>The predicted genre is {{ result }} wih probability {{prob}}</h1>
+      <h1>MP3 Audio Upload</h1>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="audio"> <!-- Make sure the name attribute matches -->
+        <button type="submit">Predict</button>
+    </form>
+    </div>
+  </body>
+
+</div>
+
+<h1>Results is <span style="color:RED">{{ result }}</span></h1>
+</table>
+</form>
+{% endblock %}
